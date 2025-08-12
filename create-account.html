@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Account</title>
+  <style>
+    body { font-family: Arial; background: #e0ffe0; padding: 2rem; }
+    .container {
+      background: white;
+      padding: 2rem;
+      width: 300px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    #message {
+      font-weight: bold;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Create Account</h2>
+    <input type="text" id="newUsername" placeholder="Enter new username">
+    <input type="password" id="newPassword" placeholder="Enter new password">
+    <button onclick="backAcc()">Already have an account? Log in here</button>
+    <button onclick="createAccount()">Create</button>
+    <div id="message"></div>
+  </div>
+
+  <script>
+
+    function backAcc() {
+     window.open('new.html');
+      
+    }
+    function createAccount() {
+      const newUsername = document.getElementById("newUsername").value.trim();
+      const newPassword = document.getElementById("newPassword").value.trim();
+      const messageDiv = document.getElementById("message");
+
+      messageDiv.textContent = "";
+
+      const usernamePattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$/;
+
+       if (!usernamePattern.test(newUsername)) {
+        messageDiv.style.color = "red";
+        messageDiv.textContent = "Username must be at least 6 characters and contain both letters and numbers.";
+        return;
+       }
+
+        const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\W).{8,}$/;
+      if (!passwordPattern.test(newPassword)) {
+        messageDiv.style.color = "red";
+        messageDiv.textContent = "Password must be at least 8 characters, include uppercase, lowercase, and a special character.";
+        return;
+      }
+
+      if (!newUsername || !newPassword) {
+        messageDiv.style.color = "red";
+        messageDiv.textContent = "Please fill in both fields.";
+        return;
+      }
+       if (newUsername.length < 6) {
+        messageDiv.style.color = "red";
+        messageDiv.textContent = "Username must be at least 6 characters.";
+        return;
+      }
+
+      if (newPassword.length < 8) {
+        messageDiv.style.color = "red";
+        messageDiv.textContent = "Password must be at least 8 characters.";
+        return;
+      }
+      localStorage.setItem("user", newUsername);
+      localStorage.setItem("pass", newPassword);
+
+      messageDiv.style.color = "green";
+      messageDiv.textContent = "Account created! You can now close this tab and return to the login page.";
+    }
+  </script>
+</body>
+</html>
+
+</body>
+</html>
